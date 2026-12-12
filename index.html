@@ -255,8 +255,11 @@
   .app-footer a{color:var(--muted);font-weight:400;text-decoration:underline;text-underline-offset:2px}
   .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), 16px) + 10px);
     transform:translateX(-50%) translateY(90px);background:#232823;color:#fff;padding:12px 22px;border-radius:999px;
-    font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .25s ease;z-index:70;max-width:92vw;text-align:center}
-  .toast.show{transform:translateX(-50%) translateY(0)}
+    font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.3);z-index:70;max-width:92vw;text-align:center;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;
+    transition:transform .25s ease,opacity .25s ease}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .toast{transition:none} }
 </style>
 <style>
@@ -718,6 +721,8 @@
   .pp-tomorrow strong{display:block;margin-bottom:2px}
   .wd.locked .dotw{background:#EDF1EC !important;border:2px dashed #B9CBB6 !important;color:#8A9A8E !important;cursor:not-allowed}
   .wd.locked>span{color:#8A9A8E}
+  .save-note{margin:12px 2px 0;font-size:13px;line-height:1.5;color:#435347}
+  .save-note strong{color:#075E2F}
 </style>
 
 </head>
@@ -815,6 +820,7 @@
         <p style="margin:4px 0 0;color:var(--muted);font-size:14px">Toque no dia de hoje (ou em um dia desta semana que já passou) para marcar que fez seu ritual — e toque de novo para desmarcar. Os dias que ainda não chegaram ficam travados: cada dia, no seu dia.</p>
         <div class="week-dots" id="weekDots"></div>
         <button class="week-btn" id="weekBtn">Fiz meu ritual de hoje ✓</button>
+        <p class="save-note"><strong>Seu progresso fica salvo neste navegador, neste aparelho:</strong> as marcações da semana, os dias dos protocolos e os favoritos continuam aqui quando você voltar, sem precisar de conta. Se trocar de celular ou limpar os dados do navegador, o progresso recomeça.</p>
       </div>
 
       <div class="sec-head" style="margin-top:30px">
@@ -1646,6 +1652,7 @@ document.addEventListener("click", function(e){
   if (wkd){
     var wi = +wkd.getAttribute("data-week-day");
     weekDone[wi] = !weekDone[wi];
+    saveWeek();
     renderWeek();
     showToast(weekDone[wi] ? "Ritual marcado nesse dia. Constância é o que funciona." : "Marca removida desse dia.");
     return;
@@ -1864,26 +1871,51 @@ function setupToday(){
   else { k.textContent = "Boa noite · ritual para desacelerar"; t.textContent = "Feche o dia: camomila + maçã"; x.textContent = "Suave e levemente adocicado, de 30 a 60 min antes de deitar. Luz baixa e tela longe ajudam junto."; todayRecipeId = "camomila-maca"; }
   document.getElementById("todayCta").addEventListener("click", function(){ pushView({ kind:"recipe", id:todayRecipeId }); });
 }
-/* Check-in (sessão atual) */
+/* Check-in do dia — salvo neste navegador, só para hoje */
 var CI = {
   sono:{ t:"Para hoje à noite", b:"Seu corpo pediu descanso. Veja o protocolo <strong>Sono tranquilo (7 dias)</strong> ou o guia de sono — camomila ou melissa 40 min antes de deitar é o começo mais simples.", proto:"sono7" },
   digestao:{ t:"Para sua próxima refeição", b:"Chá morno logo depois de comer, sem pressa. Veja o protocolo <strong>Digestão leve (7 dias)</strong> — erva-doce e hortelã são os clássicos dessa hora.", proto:"digestao7" },
   tensao:{ t:"Pausa ainda hoje", b:"Uma pausa de verdade à tarde muda a noite. Veja <strong>Desacelerar (14 dias)</strong>: melissa às 16h e 5 min longe da tela.", proto:"calma14" },
   energia:{ t:"Energia sem exagero", b:"Comece pelo básico: água, luz do dia e movimento leve. Gengibre pela manhã é o uso tradicional para disposição — confira a ficha antes.", proto:"juntas7" }
 };
+var CHECKIN_KEY = "chacerto-checkin-v1";
+function applyCheckin(id){
+  var d = CI[id]; if (!d) return;
+  document.querySelectorAll("[data-ci]").forEach(function(x){
+    x.classList.toggle("sel", x.getAttribute("data-ci") === id);
+  });
+  var f = document.getElementById("ciFeedback");
+  f.innerHTML = "<strong>" + d.t + ":</strong> " + d.b + ' <button id="ciGo" style="margin-top:10px;width:100%;background:#7C3AED;color:#fff;border:0;border-radius:12px;padding:11px;font-weight:900;min-height:46px">Abrir o protocolo sugerido</button>';
+  f.classList.add("show");
+  document.getElementById("ciGo").addEventListener("click", function(){ pushView({ kind:"protocol", id:d.proto }); });
+}
 document.querySelectorAll("[data-ci]").forEach(function(b){
   b.addEventListener("click", function(){
-    document.querySelectorAll("[data-ci]").forEach(function(x){ x.classList.remove("sel"); });
-    this.classList.add("sel");
-    var d = CI[this.getAttribute("data-ci")];
-    var f = document.getElementById("ciFeedback");
-    f.innerHTML = "<strong>" + d.t + ":</strong> " + d.b + ' <button id="ciGo" style="margin-top:10px;width:100%;background:#7C3AED;color:#fff;border:0;border-radius:12px;padding:11px;font-weight:900;min-height:46px">Abrir o protocolo sugerido</button>';
-    f.classList.add("show");
-    document.getElementById("ciGo").addEventListener("click", function(){ pushView({ kind:"protocol", id:d.proto }); });
+    var id = this.getAttribute("data-ci");
+    applyCheckin(id);
+    try { localStorage.setItem(CHECKIN_KEY, JSON.stringify({ date: todayStr(), ci: id })); } catch(e) {}
   });
 });
-/* Semana (sessão atual) */
+try {
+  var cistored = JSON.parse(localStorage.getItem(CHECKIN_KEY) || "null");
+  if (cistored && cistored.date === todayStr() && CI[cistored.ci]) applyCheckin(cistored.ci);
+} catch(e) {}
+/* Semana — salva neste navegador, amarrada a semana atual (segunda a domingo).
+   Ao virar a semana, as marcacoes recomecam limpas; dentro da mesma semana,
+   fechar e reabrir o app mantem tudo marcado. */
+var WEEK_KEY = "chacerto-semana-v1";
 var weekDone = [false,false,false,false,false,false,false];
+function weekMondayStr(){ return todayStr(-((new Date().getDay() + 6) % 7)); }
+try {
+  var wstored = JSON.parse(localStorage.getItem(WEEK_KEY) || "null");
+  if (wstored && wstored.week === weekMondayStr() && Array.isArray(wstored.done) && wstored.done.length === 7){
+    var wtoday = (new Date().getDay() + 6) % 7;
+    weekDone = wstored.done.map(function(b, i){ return !!b && i <= wtoday; });
+  }
+} catch(e) {}
+function saveWeek(){
+  try { localStorage.setItem(WEEK_KEY, JSON.stringify({ week: weekMondayStr(), done: weekDone })); } catch(e) {}
+}
 function renderWeek(){
   var labels = ["S","T","Q","Q","S","S","D"];
   var names = ["segunda","terça","quarta","quinta","sexta","sábado","domingo"];
@@ -1905,6 +1937,7 @@ function renderWeek(){
 document.getElementById("weekBtn").addEventListener("click", function(){
   var today = (new Date().getDay() + 6) % 7;
   weekDone[today] = !weekDone[today];
+  saveWeek();
   renderWeek();
   showToast(weekDone[today] ? "Ritual de hoje marcado. Constância é o que funciona." : "Marca de hoje removida.");
 });
