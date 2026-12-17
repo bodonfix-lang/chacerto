@@ -261,6 +261,51 @@
   .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;
     transition:transform .25s ease,opacity .25s ease}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .toast{transition:none} }
+
+  /* ===== Reformulação: telas limpas + detalhe em sheet/modal ===== */
+  .sec-head p{display:none !important}
+  .home-sub,.home-more,.head-line{display:none !important}
+  .app-head{padding-bottom:34px}
+  .home-label{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .action-card{min-height:96px}
+  .card img{height:104px}
+  .card .c-body{padding:10px 12px 12px;gap:5px}
+  .card h3{font-size:17px}
+  .moment{margin-top:22px}
+  .moment h3{font-size:18px;margin-bottom:10px}
+  .rcard{border-radius:16px}
+  .rc-main{padding:15px 16px}
+  .rc-t{font-size:16.5px}
+  .proto-card{border-radius:18px;padding:16px}
+  .proto-card p{display:none !important}
+  .checkin>p,.week-card>p{display:none !important}
+  .ci-btn small{display:none !important}
+  .ci-btn{min-height:58px;font-size:16px}
+  .save-note{display:none !important}
+  .alert-box{font-size:14.5px}
+  .app-footer p:last-child{display:none !important}
+  /* sheet */
+  body.sheet-open{overflow:hidden}
+  .sheet-backdrop{position:fixed;inset:0;z-index:60;background:rgba(18,28,18,.48);
+    -webkit-backdrop-filter:blur(7px) saturate(.85);backdrop-filter:blur(7px) saturate(.85);
+    opacity:0;transition:opacity .28s ease}
+  .sheet-backdrop.on{opacity:1}
+  .sheet{position:fixed;z-index:61;left:50%;bottom:0;width:min(680px,100%);max-height:93dvh;
+    transform:translate(-50%,105%);transition:transform .34s cubic-bezier(.32,.72,.24,1);
+    background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);
+    display:flex;flex-direction:column;overflow:hidden}
+  .sheet.on{transform:translate(-50%,0)}
+  .sheet-top{flex:none;display:flex;align-items:center;justify-content:center;padding:10px 16px 2px;position:relative}
+  .sheet-handle{width:44px;height:5px;border-radius:99px;background:var(--line-strong)}
+  .sheet-close{position:absolute;right:12px;top:6px;width:40px;height:40px;min-height:40px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+  .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+  .sheet-body .back-btn{margin:4px 0 12px}
+  .sheet-body .detail-hero{border-radius:20px;overflow:hidden}
+  @media (min-width:720px){
+    .sheet{bottom:26px;border-radius:28px;max-height:90dvh}
+  }
 </style>
 <style>
   /* ===== Redesign vívido — app de saúde moderno ===== */
@@ -800,12 +845,12 @@
     <section class="block" style="margin-top:22px">
       <div class="sec-head">
         <h2>Rotina</h2>
-        <p>Check-in do dia, sua semana e protocolos guiados.</p>
+        
       </div>
 
       <div class="checkin" aria-label="Check-in do dia">
         <h3>Como você acordou?</h3>
-        <p>Um toque e indicamos o cuidado de hoje.</p>
+        
         <div class="ci-grid" id="ciGrid">
           <button class="ci-btn" data-ci="sono">Dormi mal<small>sono leve ou interrompido</small></button>
           <button class="ci-btn" data-ci="digestao">Barriga pesada<small>digestão lenta, estufamento</small></button>
@@ -819,19 +864,19 @@
 
       <div class="week-card" aria-label="Sua semana">
         <h3 style="font-size:18px">Sua semana</h3>
-        <p style="margin:4px 0 0;color:var(--muted);font-size:14px">Toque no dia de hoje (ou em um dia desta semana que já passou) para marcar que fez seu ritual — e toque de novo para desmarcar. Os dias que ainda não chegaram ficam travados: cada dia, no seu dia.</p>
+        
         <div class="week-dots" id="weekDots"></div>
         <button class="week-btn" id="weekBtn">Fiz meu ritual de hoje ✓</button>
-        <p class="save-note"><strong>Seu progresso fica salvo neste navegador, neste aparelho:</strong> as marcações da semana, os dias dos protocolos e os favoritos continuam aqui quando você voltar, sem precisar de conta. Se trocar de celular ou limpar os dados do navegador, o progresso recomeça.</p>
+        <p class="save-note">Progresso salvo neste aparelho.</p>
       </div>
 
       <div class="sec-head" style="margin-top:30px">
         <h2 style="font-size:22px">Protocolos 7/14 dias</h2>
-        <p>Um passo por dia, <strong>com trava de verdade</strong>: cada dia só libera no dia seguinte à conclusão do anterior. Fez o Dia 1 hoje? O Dia 2 abre amanhã. É assim, um dia de cada vez, que a rotina se forma — nada de fazer o ciclo inteiro de uma vez.</p>
+        <p>Toque em um protocolo para abrir.</p>
       </div>
       <div class="proto-scroll" id="protoList"></div>
       <div id="homeProtos" class="hidden" aria-hidden="true"></div>
-      <div class="alert-box" style="margin-top:18px"><strong>Antes de começar</strong>Escolha um protocolo por vez e confira a ficha de cada planta — principalmente se usa medicamentos.</div>
+      
     </section>
   </main>
 
@@ -840,7 +885,7 @@
     <section class="block" style="margin-top:22px">
       <div class="sec-head">
         <h2>Plantas</h2>
-        <p>27 fichas. Toque em uma para ver preparo e cuidados.</p>
+        
       </div>
       <input class="search" id="plantSearch" type="search" placeholder="Ex.: chá verde, cavalinha, hibisco…" aria-label="Buscar planta pelo nome" />
       <div class="chips" id="partChips">
@@ -861,7 +906,7 @@
     <section class="block" style="margin-top:22px">
       <div class="sec-head">
         <h2>Misturas</h2>
-        <p>16 receitas prontas com timer — chás e sucos. Toque para abrir o preparo.</p>
+        
       </div>
       <div id="recipeGroups"></div>
     </section>
@@ -872,19 +917,24 @@
     <section class="block" style="margin-top:22px">
       <div class="sec-head">
         <h2>Favoritos</h2>
-        <p>Suas plantas e receitas salvas neste aparelho.</p>
+        
       </div>
       <div id="favContent"></div>
     </section>
   </main>
 
-  <!-- ================= DETALHES (renderizados) ================= -->
-  <main id="view-detail" class="view hidden"></main>
 
   <footer class="app-footer">
     <p class="credit">Desenvolvido por <strong>Kevyn Santos</strong>, terapeuta natural · <a href="https://www.instagram.com/kevynnatural" target="_blank" rel="noopener">Instagram @kevynnatural</a></p>
     <p>Chá Certo — Saúde Natural Integrativa é um guia educativo sobre o uso tradicional de plantas e rotinas naturais. Não substitui a orientação de um profissional de saúde.</p>
   </footer>
+</div>
+
+<!-- ================= DETALHE EM SHEET/MODAL ================= -->
+<div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhe">
+  <div class="sheet-top"><span class="sheet-handle"></span><button class="sheet-close" data-sheet-close aria-label="Fechar">✕</button></div>
+  <main id="view-detail" class="view sheet-body"></main>
 </div>
 
 <!-- ================= TAB BAR ================= -->
@@ -1402,8 +1452,22 @@ function showToast(msg){
 var navStack = [{ kind:"tab", tab:"inicio" }];
 function currentDesc(){ return navStack[navStack.length-1]; }
 function showOnly(id){
-  document.querySelectorAll(".view").forEach(function(v){ v.classList.add("hidden"); });
+  document.querySelectorAll(".view").forEach(function(v){ if (v.id !== "view-detail") v.classList.add("hidden"); });
   document.getElementById(id).classList.remove("hidden");
+}
+function closeSheet(){
+  var sh = document.getElementById("sheet"), bd = document.getElementById("sheetBackdrop");
+  if (!sh) return;
+  sh.classList.remove("on"); bd.classList.remove("on");
+  document.body.classList.remove("sheet-open");
+  setTimeout(function(){ if (!sh.classList.contains("on")){ sh.classList.add("hidden"); bd.classList.add("hidden"); } }, 360);
+}
+function openSheet(){
+  var sh = document.getElementById("sheet"), bd = document.getElementById("sheetBackdrop");
+  sh.classList.remove("hidden"); bd.classList.remove("hidden");
+  document.body.classList.add("sheet-open");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ sh.classList.add("on"); bd.classList.add("on"); }); });
+  var body = document.getElementById("view-detail"); if (body) body.scrollTop = 0;
 }
 function renderCurrent(){
   stopTimer();
@@ -1412,9 +1476,11 @@ function renderCurrent(){
     b.setAttribute("aria-current", b.getAttribute("data-tab") === d.tab ? "page" : "false");
   });
   if (d.kind === "tab"){
+    closeSheet();
     showOnly("view-" + d.tab);
     if (d.tab === "favoritos") renderFavs();
     if (d.tab === "rotina" && typeof renderProtos === "function") renderProtos();
+    window.scrollTo(0, 0);
   } else {
     var html = "";
     if (d.kind === "plant") html = plantDetailHTML(plantById(d.id));
@@ -1424,12 +1490,12 @@ function renderCurrent(){
     if (d.kind === "guides") html = guidesListHTML();
     var det = document.getElementById("view-detail");
     det.innerHTML = html;
-    showOnly("view-detail");
+    showOnly("view-" + (d.tab || "inicio"));
+    openSheet();
     syncFavUI();
     if (d.kind === "plant") setupTimer(plantById(d.id).timer, "Tempo de infusão desta ficha");
     if (d.kind === "recipe") setupTimer(recipeById(d.id).timer, "Tempo desta receita");
   }
-  window.scrollTo(0, 0);
 }
 function pushView(desc){ desc.tab = currentDesc().tab; navStack.push(desc); renderCurrent(); }
 function goBack(){
@@ -1526,7 +1592,7 @@ function plantCardHTML(p){
     '<button class="card" data-open-plant="' + p.id + '">' +
       '<img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" />' +
       '<span class="c-body"><h3>' + p.name + '</h3>' +
-      '<span class="tag">' + p.part + '</span><p>' + shortUse(p.use) + '</p></span>' +
+      '<span class="tag">' + p.part + '</span></span>' +
     '</button>' +
     '<button class="fav-btn" data-fav-toggle="plants:' + p.id + '" aria-pressed="false">' + HEART + '</button>' +
   '</div>';
@@ -1597,7 +1663,7 @@ function situationDetailHTML(s){
 function guidesListHTML(){
   return backBtn() +
     '<div class="detail-head"><h2>Guias por situação</h2>' +
-    '<p style="margin-top:6px;color:var(--muted)">Escolha um assunto.</p></div>' +
+    '</div>' +
     '<div class="sit-grid">' + SITUATIONS.map(function(s){
       return '<button class="sit-card" data-open-situation="' + s.id + '"><span class="ic">' + ICONS[s.icon] + '</span><span class="st">' + s.title + '</span></button>';
     }).join("") + '</div>';
@@ -1633,10 +1699,10 @@ document.querySelectorAll("#partChips .chip").forEach(function(ch){
 function renderRecipeGroups(){
   document.getElementById("recipeGroups").innerHTML = MOMENTS.map(function(m){
     var list = RECIPES.filter(function(r){ return r.moment === m.id; });
-    return '<div class="moment"><h3>' + m.title + '</h3><p>' + m.sub + '</p>' +
+    return '<div class="moment"><h3>' + m.title + '</h3>' +
       list.map(function(r){
         return '<div class="rcard"><button class="rc-main" data-open-recipe="' + r.id + '">' +
-          '<span class="rc-t">' + r.name + '</span><span class="rc-s">' + r.sub + '</span></button>' +
+          '<span class="rc-t">' + r.name + '</span></button>' +
           '<span class="rc-time">' + r.timer + ' min</span>' +
           '<button class="fav-inline" data-fav-toggle="recipes:' + r.id + '" aria-pressed="false">' + HEART + '</button></div>';
       }).join("") + '</div>';
@@ -1648,7 +1714,7 @@ function renderFavs(){
   var el = document.getElementById("favContent");
   if (!el) return;
   if (!favs.plants.length && !favs.recipes.length){
-    el.innerHTML = '<div class="empty">Nada salvo por aqui ainda.<br />Toque no coração de uma planta ou receita para guardar neste navegador e voltar rápido depois.</div>';
+    el.innerHTML = '<div class="empty">Nada salvo ainda.<br />Toque no coração para guardar.</div>';
     return;
   }
   var html = "";
@@ -1714,6 +1780,9 @@ document.getElementById("homeSearch").addEventListener("input", function(){
   box.classList.remove("hidden");
 });
 
+document.getElementById("sheetBackdrop").addEventListener("click", function(){ goTab(currentDesc().tab || "inicio"); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && currentDesc().kind !== "tab") goTab(currentDesc().tab || "inicio"); });
+
 /* ---------- Global clicks ---------- */
 document.addEventListener("click", function(e){
   var t = e.target.closest ? e.target : null;
@@ -1768,6 +1837,8 @@ document.addEventListener("click", function(e){
     showToast(weekDone[wi] ? "Ritual marcado nesse dia. Constância é o que funciona." : "Marca removida desse dia.");
     return;
   }
+  var sheetClose = find("[data-sheet-close]");
+  if (sheetClose){ goTab(currentDesc().tab || "inicio"); return; }
   var back = find("[data-back]");
   if (back){ goBack(); return; }
   var tab = find("[data-tab]");
@@ -1935,7 +2006,7 @@ function protoCardHTML(p){
   if (next === -1) lockMsg = "Ciclo fechado ✓";
   else if (protoIsUnlocked(p, next)) lockMsg = "Dia " + (next + 1) + " disponível hoje →";
   else lockMsg = "Dia " + (next + 1) + " travado · libera " + protoUnlockLabel(p, next);
-  return '<button class="proto-card" data-open-protocol="' + p.id + '"><span class="pc-top"><h3>' + p.title + '</h3><span class="proto-badge">' + p.badge + '</span></span><p>' + p.goal + '</p><span class="proto-meta">' + p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join("") + prog + '<span>1 dia por dia · ' + lockMsg + '</span></span></button>';
+  return '<button class="proto-card" data-open-protocol="' + p.id + '"><span class="pc-top"><h3>' + p.title + '</h3><span class="proto-badge">' + p.badge + '</span></span><span class="proto-meta">' + prog + '<span>' + lockMsg + '</span></span></button>';
 }
 function protoDayState(p, i){
   var st = protoState(p);
