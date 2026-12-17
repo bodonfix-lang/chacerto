@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Acesso ao app Chá Certo — veja se você se qualifica</title>
 <meta name="description" content="Antes de liberar o acesso ao app Chá Certo, responda 7 perguntinhas de uma avaliação produzida por um terapeuta natural e veja se você se qualifica e se ainda há vagas." />
@@ -12,13 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f1f6ec; --surface:#ffffff; --surface2:#e4eedd;
-    --ink:#15271b; --muted:#52655a; --line:#d3e0cb;
+    --bg:#0c1710; --surface:#152419; --surface2:#1d3222;
+    --ink:#eef5e9; --muted:#a7bda9; --line:#2a4430;
     --deep:#0e3b26; --deep2:#14532d; --green:#16a34a; --green2:#15803d;
     --amber:#f59e0b; --amber2:#d97706; --red:#dc2626; --red2:#b91c1c;
-    --soft:#e8f3e2; --shadow:0 16px 40px rgba(14,59,38,.16);
+    --soft:#1d3222; --shadow:0 16px 40px rgba(0,0,0,.5);
   }
-  @media (prefers-color-scheme: dark){
+  @media all /* tema escuro fixo */{
     :root{
       --bg:#0c1710; --surface:#152419; --surface2:#1d3222;
       --ink:#eef5e9; --muted:#a7bda9; --line:#2a4430;
@@ -59,7 +59,7 @@
   .brand .leaf{width:32px; height:32px; border-radius:50%; background:var(--deep2); color:#fff; display:grid; place-items:center; flex:none}
   .topbar .pill{font-size:13px; font-weight:800; color:var(--deep2); background:var(--soft);
     border:1.5px solid var(--line); padding:6px 12px; border-radius:999px; white-space:nowrap}
-  @media (prefers-color-scheme: dark){ .topbar .pill{color:#8fd694} }
+  @media all /* tema escuro fixo */{ .topbar .pill{color:#8fd694} }
 
   .cta{display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
     background:linear-gradient(180deg,#22c55e,var(--green2)); color:#fff; border:none; border-radius:999px;
@@ -92,7 +92,7 @@
   .hero .stage-img{height:clamp(104px,16dvh,160px)}
   .hero h1{font-size:clamp(23px,6.1vw,32px); font-weight:900; margin-top:13px}
   .hero h1 em{color:var(--green2); font-style:normal}
-  @media (prefers-color-scheme: dark){ .hero h1 em{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .hero h1 em{color:#4ade80} }
   .hero .sub{margin-top:8px; font-size:17px; line-height:1.42; color:var(--muted)}
   .hero .sub strong{color:var(--ink)}
   .pain-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
@@ -145,7 +145,7 @@
   @keyframes optPop{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
   .opt .ico{flex:none; width:44px; height:44px; border-radius:50%; background:var(--soft);
     display:grid; place-items:center; color:var(--deep2); font-size:24px}
-  @media (prefers-color-scheme: dark){ .opt .ico{color:#8fd694} }
+  @media all /* tema escuro fixo */{ .opt .ico{color:#8fd694} }
   .opt .t{display:block; font-weight:800; font-size:18.5px; line-height:1.25}
   .opt .d{display:block; color:var(--muted); font-size:16.5px; font-weight:600; line-height:1.36; margin-top:3px}
   .opt .radio{margin-left:auto; flex:none; width:29px; height:29px; border-radius:50%;
@@ -167,7 +167,7 @@
     border-radius:26px; padding:24px 20px; box-shadow:var(--shadow); text-align:center}
   .auth-card h3{font-size:clamp(20.5px,5.5vw,25.5px); font-weight:900}
   .auth-card h3 em{color:var(--green2); font-style:normal}
-  @media (prefers-color-scheme: dark){ .auth-card h3 em{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .auth-card h3 em{color:#4ade80} }
   .auth-card>p{color:var(--muted); margin-top:10px; font-size:17px; line-height:1.45}
   .auth-card>p strong{color:var(--ink)}
   .auth-card .auth-points{text-align:left; margin:14px 0 0; gap:9px}
@@ -202,7 +202,7 @@
   .analyzing{justify-content:center; text-align:center; padding:16px 18px}
   .cup{position:relative; width:92px; height:92px; margin:0 auto 20px; border-radius:50%;
     background:var(--soft); display:grid; place-items:center; color:var(--deep2)}
-  @media (prefers-color-scheme: dark){ .cup{color:#8fd694} }
+  @media all /* tema escuro fixo */{ .cup{color:#8fd694} }
   .cup::after{content:""; position:absolute; inset:-9px; border-radius:50%;
     border:3.5px solid transparent; border-top-color:var(--amber); animation:cupSpin 1s linear infinite}
   @keyframes cupSpin{to{transform:rotate(360deg)}}
@@ -234,7 +234,7 @@
   @keyframes readyPop{from{opacity:0; transform:scale(.82)}to{opacity:1; transform:scale(1)}}
   .result h2{font-size:clamp(23px,6vw,31px); font-weight:900; margin-top:9px}
   .result h2 em{color:var(--green2); font-style:normal}
-  @media (prefers-color-scheme: dark){ .result h2 em{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .result h2 em{color:#4ade80} }
   .result .lead{color:var(--muted); margin-top:11px; font-size:17.5px; line-height:1.45}
   .result .lead strong{color:var(--ink)}
   .mirror{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px}
@@ -352,7 +352,7 @@
   .balloon .b-price s{font-family:"Montserrat",sans-serif; font-weight:900; font-size:30px; color:var(--red)}
   .balloon .b-price .por{font-weight:800; color:var(--muted); font-size:17px}
   .balloon .b-price .v97{font-family:"Montserrat",sans-serif; font-weight:900; font-size:54px; line-height:1; color:var(--deep2)}
-  @media (prefers-color-scheme: dark){ .balloon .b-price .v97{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .balloon .b-price .v97{color:#4ade80} }
   .balloon .b-price .v97 small{font-size:24px}
   .balloon .b-no{font-family:"Montserrat",sans-serif; font-weight:900; font-size:clamp(18px,5vw,22px);
     color:var(--red); margin-top:12px; line-height:1.3}
@@ -392,7 +392,7 @@
   .scarcity{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; align-items:center; margin:18px auto 0}
   .scarcity .vagas{background:var(--red); color:#fff; font-weight:900; font-size:14.5px;
     padding:9px 16px; border-radius:999px; animation:soundPulse 1.3s ease-in-out infinite}
-  .scarcity .timer{display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--red2);
+  .scarcity .timer{display:inline-flex; align-items:center; gap:8px; background:var(--surface2); color:var(--red2);
     font-weight:900; font-size:14.5px; padding:9px 16px; border-radius:999px}
   .scarcity .timer .count{font-family:"Montserrat",sans-serif; font-size:19px; font-variant-numeric:tabular-nums}
   .win-panel .cta{margin-top:20px}
@@ -408,7 +408,7 @@
   .pain-card p strong{color:var(--ink)}
   .pain-card .no-later{font-family:"Montserrat",sans-serif; font-weight:900; color:var(--green2);
     font-size:clamp(17px,4.8vw,20px); margin-top:14px}
-  @media (prefers-color-scheme: dark){ .pain-card .no-later{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .pain-card .no-later{color:#4ade80} }
   .versus{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
   .versus figure{margin:0; position:relative; border-radius:18px; overflow:hidden}
   .versus img{display:block; width:100%; height:132px; object-fit:cover}
@@ -424,7 +424,7 @@
     display:grid; place-items:center; font-weight:900; font-size:16px}
   .bonus-foot{text-align:center; margin-top:17px; font-family:"Montserrat",sans-serif;
     font-weight:900; font-size:16.5px; color:var(--green2)}
-  @media (prefers-color-scheme: dark){ .bonus-foot{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .bonus-foot{color:#4ade80} }
 
   /* quanto gasta na farmácia */
   .spend-card{margin-top:22px; text-align:center; background:var(--surface);
@@ -433,13 +433,13 @@
   .spend-pills{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px}
   .spend-pills span{font-family:"Montserrat",sans-serif; font-weight:900; font-size:19px;
     color:var(--red); background:#fef2f2; border:2px solid #fecaca; border-radius:999px; padding:10px 18px}
-  @media (prefers-color-scheme: dark){ .spend-pills span{background:#33120f; border-color:#7f1d1d; color:#fca5a5} }
+  @media all /* tema escuro fixo */{ .spend-pills span{background:#33120f; border-color:#7f1d1d; color:#fca5a5} }
   .spend-card .again{color:var(--muted); margin-top:14px; font-size:17px; line-height:1.45}
   .spend-card .not-pay{font-family:"Montserrat",sans-serif; font-weight:900;
     font-size:clamp(19px,5.2vw,23px); color:var(--red); margin-top:14px; line-height:1.3}
   .spend-card .natural-way{margin-top:10px; font-size:18px; line-height:1.45}
   .spend-card .natural-way strong{color:var(--green2)}
-  @media (prefers-color-scheme: dark){ .spend-card .natural-way strong{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .spend-card .natural-way strong{color:#4ade80} }
 
   /* prova social: feedbacks estilo avaliação */
   .reviews{margin-top:30px}
@@ -461,7 +461,7 @@
   .review .stars{display:block; margin-top:11px; font-size:16px}
   .review p{margin-top:8px; font-size:16.5px; line-height:1.45; color:var(--ink)}
   .review .verified{margin-top:11px; font-size:13.5px; font-weight:800; color:var(--green2)}
-  @media (prefers-color-scheme: dark){ .review .verified{color:#4ade80} }
+  @media all /* tema escuro fixo */{ .review .verified{color:#4ade80} }
 
   /* notificação de quem adquiriu */
   .social-toast{position:fixed; left:14px; z-index:40; max-width:min(332px,calc(100vw - 28px));
